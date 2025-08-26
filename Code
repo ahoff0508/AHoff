@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alexander Hoff — Portfolio</title>
+  <style>
+    :root{
+      --bg:#0f0f0f; /* deep gray to let imagery pop */
+      --ink:#f5f5f5; /* off‑white text */
+      --muted:#c9c9c9;
+      --accent:#ffffff;
+      --card:#161616;
+      --bar:#000000;
+      --gap: min(4vw, 28px);
+      --radius: 16px;
+      --shadow: 0 6px 18px rgba(0,0,0,.35);
+      --lift: translateY(-8px);
+    }
+
+    html, body { height: 100%; }
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family: "Courier New", Courier, monospace; /* Courier family */
+      line-height:1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .wrap{ max-width: 1200px; margin: 0 auto; padding: 0 var(--gap); }
+
+    /* ===== HEADER ===== */
+    .hero{
+      position: relative;
+      width:100%;
+      display:grid;
+      place-items:center;
+      background:#111;
+      overflow:hidden;
+    }
+    .hero img{
+      display:block;
+      width:100%;
+      height: clamp(260px, 48vw, 560px); /* responsive "large" header image */
+      object-fit: cover;
+      filter: saturate(1.05) contrast(1.05);
+    }
+    .hero::before, .hero::after{
+      content:"";
+      position:absolute;
+      left:0; right:0;
+      height: 18px; /* black bars */
+      background: var(--bar);
+      z-index:2;
+    }
+    .hero::before{ top:0; }
+    .hero::after{ bottom:0; }
+
+    /* ===== TYPOGRAPHY per spec ===== */
+    .heading{ font-size:14pt; font-weight:700; margin: 48px 0 12px; }
+    .bodytext{ font-size:12pt; font-weight:400; color:var(--muted); }
+
+    /* Generic card visuals */
+    .card{
+      background: var(--card);
+      border: 1px solid #242424;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* ===== ABOUT ===== */
+    section{ padding: 24px 0; }
+
+    /* ===== GIF SPACE ===== */
+    .gif-space{
+      display:grid; place-items:center;
+      aspect-ratio: 16/9;
+      width: 100%;
+      margin-top: 8px;
+      overflow:hidden;
+      border-radius: var(--radius);
+      border:1px dashed #2a2a2a;
+      background: repeating-linear-gradient(45deg, #121212, #121212 12px, #131313 12px, #131313 24px);
+    }
+    .gif-space > img, .gif-space > video{
+      width:100%; height:100%; object-fit:cover; display:block;
+    }
+    .gif-space .placeholder{
+      text-align:center; color:#9a9a9a; font-size:12pt; padding: 24px;
+    }
+
+    /* ===== FILMS (4 video boxes with hover raise/lower) ===== */
+    .films-grid{
+      display:grid; gap: var(--gap);
+      grid-template-columns: repeat(4, 1fr);
+    }
+    @media (max-width: 1100px){ .films-grid{ grid-template-columns: repeat(2, 1fr);} }
+    @media (max-width: 640px){ .films-grid{ grid-template-columns: 1fr; } }
+
+    .film-box{
+      position:relative;
+      overflow:hidden;
+      transition: transform .25s ease, box-shadow .25s ease;
+      will-change: transform;
+      border-radius: var(--radius);
+      background:#000;
+      border:1px solid #262626;
+    }
+    .film-box:hover{ transform: var(--lift); box-shadow: 0 14px 30px rgba(0,0,0,.45); }
+    .film-box video, .film-box iframe{
+      display:block; width:100%; height: clamp(180px, 22vw, 260px); object-fit:cover; background:#000;
+    }
+
+    /* ===== ART & DESIGN (rotating gallery of 15 images) ===== */
+    .gallery{
+      position:relative; margin-top: 8px;
+    }
+    .gallery-viewport{
+      position:relative; overflow:hidden; border-radius: var(--radius);
+      border:1px solid #242424; background:#000;
+    }
+    .gallery-track{
+      display:flex; width:100%; height: clamp(240px, 40vw, 520px);
+      transition: transform .45s ease; will-change: transform;
+    }
+    .gallery-track img{ width:100%; flex: 0 0 100%; object-fit:cover; }
+
+    .gallery button{
+      position:absolute; top:50%; transform: translateY(-50%);
+      background: rgba(0,0,0,.55);
+      border:1px solid #3a3a3a; color: var(--ink);
+      padding:10px 14px; border-radius: 999px; cursor:pointer;
+      backdrop-filter: blur(2px);
+    }
+    .gallery button:hover{ background: rgba(0,0,0,.75); }
+    .gallery .prev{ left: 10px; }
+    .gallery .next{ right: 10px; }
+
+    .gallery-dots{
+      display:flex; gap:8px; justify-content:center; align-items:center; margin-top: 10px;
+    }
+    .gallery-dots button{
+      width:8px; height:8px; border-radius:50%; border:1px solid #555; background:#222; cursor:pointer;
+    }
+    .gallery-dots button[aria-current="true"]{ background:#eee; border-color:#eee; }
+
+    /* ===== CONTACT ===== */
+    .contact{
+      display:grid; gap:6px;
+    }
+
+    /* Anchor spacing for in-page links (optional) */
+    .anchor{ scroll-margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <!-- ===== HEADER with large image + two black bars (top & bottom) ===== -->
+  <header class="hero" role="banner" aria-label="Header image">
+    <!-- Replace the src with your actual header image path -->
+    <img src="header-image.jpg" alt="Alexander Hoff — cinematic & themed entertainment work" />
+  </header>
+
+  <main class="wrap" role="main">
+    <!-- ===== ABOUT ME ===== -->
+    <section id="about" class="anchor" aria-labelledby="about-title">
+      <div class="heading" id="about-title">About Me</div>
+      <p class="bodytext">
+        My name is alexander Hoff, I'll write the about me later
+      </p>
+    </section>
+
+    <!-- ===== GIF SPACE ===== -->
+    <section id="gif" class="anchor" aria-labelledby="gif-title">
+      <div class="heading" id="gif-title">GIF</div>
+      <div class="gif-space card" aria-label="Animated GIF showcase">
+        <!-- If you have a GIF file, drop an <img> with your gif source below -->
+        <!-- Example: <img src="/media/showreel.gif" alt="Alexander Hoff showreel animation" /> -->
+        <div class="placeholder bodytext">Add your large GIF or showreel animation here (16:9)</div>
+      </div>
+    </section>
+
+    <!-- ===== FILMS ===== -->
+    <section id="films" class="anchor" aria-labelledby="films-title">
+      <div class="heading" id="films-title">Films</div>
+      <div class="films-grid">
+        <!-- Video 1 -->
+        <div class="film-box card" aria-label="Film 1">
+          <!-- Replace with your preferred embed. Using native video as default. -->
+          <video controls preload="metadata" poster="thumb1.jpg">
+            <source src="video1.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <!-- Video 2 -->
+        <div class="film-box card" aria-label="Film 2">
+          <video controls preload="metadata" poster="thumb2.jpg">
+            <source src="video2.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <!-- Video 3 -->
+        <div class="film-box card" aria-label="Film 3">
+          <video controls preload="metadata" poster="thumb3.jpg">
+            <source src="video3.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <!-- Video 4 -->
+        <div class="film-box card" aria-label="Film 4">
+          <video controls preload="metadata" poster="thumb4.jpg">
+            <source src="video4.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ART & DESIGN: Rotating gallery of 15 images with left/right buttons ===== -->
+    <section id="art" class="anchor" aria-labelledby="art-title">
+      <div class="heading" id="art-title">Art and Design</div>
+
+      <div class="gallery">
+        <div class="gallery-viewport card" aria-live="polite">
+          <div class="gallery-track" id="galleryTrack">
+            <!-- Replace src values with your actual images (15 total) -->
+            <img src="art1.jpg" alt="Art piece 1" />
+            <img src="art2.jpg" alt="Art piece 2" />
+            <img src="art3.jpg" alt="Art piece 3" />
+            <img src="art4.jpg" alt="Art piece 4" />
+            <img src="art5.jpg" alt="Art piece 5" />
+            <img src="art6.jpg" alt="Art piece 6" />
+            <img src="art7.jpg" alt="Art piece 7" />
+            <img src="art8.jpg" alt="Art piece 8" />
+            <img src="art9.jpg" alt="Art piece 9" />
+            <img src="art10.jpg" alt="Art piece 10" />
+            <img src="art11.jpg" alt="Art piece 11" />
+            <img src="art12.jpg" alt="Art piece 12" />
+            <img src="art13.jpg" alt="Art piece 13" />
+            <img src="art14.jpg" alt="Art piece 14" />
+            <img src="art15.jpg" alt="Art piece 15" />
+          </div>
+          <button class="prev" id="galleryPrev" aria-label="Previous image" title="Previous">◀</button>
+          <button class="next" id="galleryNext" aria-label="Next image" title="Next">▶</button>
+        </div>
+        <div class="gallery-dots" id="galleryDots" aria-label="Gallery pagination dots"></div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="anchor" aria-labelledby="contact-title">
+      <div class="heading" id="contact-title">Contact Information</div>
+      <div class="contact bodytext">
+        <div>Email: <span id="email">your.email@example.com</span></div>
+        <div>Phone: <span id="phone">(555) 123‑4567</span></div>
+      </div>
+    </section>
+
+    <footer style="padding: 40px 0 64px; color:#8a8a8a; font-size:11pt;">
+      © <span id="yr"></span> Alexander Hoff. All rights reserved.
+    </footer>
+  </main>
+
+  <script>
+    // ===== Footer year =====
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // ===== ART & DESIGN GALLERY LOGIC =====
+    (function(){
+      const track = document.getElementById('galleryTrack');
+      const prev = document.getElementById('galleryPrev');
+      const next = document.getElementById('galleryNext');
+      const dotsWrap = document.getElementById('galleryDots');
+
+      const slides = Array.from(track.children);
+      const total = slides.length;
+      let index = 0;
+
+      // Build dots
+      slides.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Go to image ' + (i+1));
+        b.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(b);
+      });
+
+      function update(){
+        const pct = -(index * 100);
+        track.style.transform = `translateX(${pct}%)`;
+        const dots = dotsWrap.querySelectorAll('button');
+        dots.forEach((d, i) => d.setAttribute('aria-current', i === index ? 'true' : 'false'));
+      }
+
+      function goTo(i){ index = (i + total) % total; update(); resetTimer(); }
+      function nextSlide(){ goTo(index + 1); }
+      function prevSlide(){ goTo(index - 1); }
+
+      next.addEventListener('click', nextSlide);
+      prev.addEventListener('click', prevSlide);
+
+      // Keyboard access when gallery is focused
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') nextSlide();
+        else if (e.key === 'ArrowLeft') prevSlide();
+      });
+
+      // Auto-rotate
+      let timer = null;
+      const INTERVAL = 5000; // 5s
+      function startTimer(){ timer = setInterval(nextSlide, INTERVAL); }
+      function stopTimer(){ if (timer) clearInterval(timer); }
+      function resetTimer(){ stopTimer(); startTimer(); }
+
+      // Pause on hover to be nice to viewers
+      const viewport = document.querySelector('.gallery-viewport');
+      viewport.addEventListener('mouseenter', stopTimer);
+      viewport.addEventListener('mouseleave', startTimer);
+
+      update();
+      startTimer();
+    })();
+  </script>
+</body>
+</html>
